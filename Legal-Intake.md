@@ -1,7 +1,8 @@
 Creating Legal Intake requests requires the following workflow:
 
 #### Get the Legal Intake request type
-This is the definition of the Legal Request and contains all information relevant to the legal request including fields, validation requirements and custom fields.
+This is the definition of the Legal Request and contains all information relevant to the legal request including fields, 
+validation requirements and custom fields.
 
 ```csharp
 var legalIntakeRequestId = Guid.Parse("legalIntakeId");
@@ -23,7 +24,8 @@ legalRequest.Required = NodaTime.LocalDate.FromDateTime(DateTime.Now);
 legalIntakeRequestType.LegalRequestCustomFields?.CustomFieldXakiageRequestTypeAssignments_i18n.ForEach(x =>
 {
    var fieldDefinition = legalRequest.LegalRequestType.LegalRequestCustomFields
-                            .CustomFieldDefinitions_i18n.FirstOrDefault(fd => fd.CustomFieldDefinitionId == x.CustomFieldDefinitionId);
+                            .CustomFieldDefinitions_i18n
+                            .FirstOrDefault(fd => fd.CustomFieldDefinitionId == x.CustomFieldDefinitionId);
    var field = legalRequest.CustomFields.FirstOrDefault(f => f.Id == x.CustomFieldDefinitionId);
    if (field != null)
    {
