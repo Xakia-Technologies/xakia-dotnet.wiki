@@ -5,9 +5,9 @@ This is the definition of the Legal Request and contains all information relevan
 validation requirements and custom fields.
 
 ```csharp
-var legalIntakeRequestId = Guid.Parse("legalIntakeId");
+var legalIntakeRequestTypeId = Guid.Parse("{legalIntakeRequestTypeId}");
 var adminService = new AdminService(xakiaClient);
-var legalIntakeRequestType = await adminService.GetLegalRequestTypeAsync(legalIntakeRequestId);
+var legalIntakeRequestType = await adminService.GetLegalRequestTypeAsync(legalIntakeRequestTypeId);
 ```
 
 #### Create the Legal Request
