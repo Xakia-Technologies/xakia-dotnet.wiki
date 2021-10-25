@@ -29,7 +29,7 @@ legalIntakeRequestType.LegalRequestCustomFields?.CustomFieldXakiageRequestTypeAs
    var field = legalRequest.CustomFields.FirstOrDefault(f => f.Id == x.CustomFieldDefinitionId);
    if (field != null)
    {
-      field.Value = "Field value"; // Ensure type
+      field.Value = "Field value"; // Ensure type from fieldDefintion.Type
    }
 });
 
