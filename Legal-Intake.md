@@ -47,3 +47,9 @@ legalRequest.DocumentLinks.Add("https://xakiatech.com");
 var mattersService = new MattersService(xakiaClient);
 var legalRequestId = await mattersService.CreateLegalRequestAsync(Guid.NewGuid(), legalRequest);
 ```
+
+#### Upload a document to the Legal Request
+```csharp
+var document = new DocumentContent("C:\\Temp\\Document1.pdf");
+await mattersService.CreateLegalRequestDocumentAsync(legalRequestId, document);
+```
