@@ -7,7 +7,7 @@ These documents API example are only valid for a location when the feature is en
 var matterId = Guid.Parse("matterId");
 var adminService = new AdminService(xakiaClient);
 var dmsProviders = await adminService.GetDmsProvidersAsync();
-var documentsService = new DocumentsService(xakiaClient, dmsProviders.First().DmsProviderId);
+var documentsService = new DocumentsService(xakiaClient, dmsProviders.First(d => d.DmsProviderType == "XakiaDms").DmsProviderId);
 var matterDocuments = await documentsService.GetMatterDocumentsAsync(matterId);
 ```
 
@@ -16,7 +16,7 @@ var matterDocuments = await documentsService.GetMatterDocumentsAsync(matterId);
 ```csharp
 var adminService = new AdminService(xakiaClient);
 var dmsProviders = await adminService.GetDmsProvidersAsync();
-var documentsService = new DocumentsService(xakiaClient, dmsProviders.First().DmsProviderId);
+var documentsService = new DocumentsService(xakiaClient, dmsProviders.First(d => d.DmsProviderType == "XakiaDms").DmsProviderId);
 
 var folder = new FolderMetadata { Name = "FolderName" };
 var folderResponse = await documentsService.CreateMatterFolderAsync(matterId, folder);
@@ -30,7 +30,7 @@ var dmsProviders = await adminService.GetDmsProvidersAsync();
 var documentsService = new DocumentsService(xakiaClient, dmsProviders.First().DmsProviderId);
 var matterDocuments = await documentsService.GetMatterDocumentsAsync(matterId);
 
-var folder = new FolderMetadata { Name = "SubFolderName", ParentId = matterDocuments.Folders.First().FolderId };
+var folder = new FolderMetadata { Name = "SubFolderName", ParentId = matterDocuments.Folders.First(d => d.DmsProviderType == "XakiaDms").FolderId };
 var folderResponse = await documentsService.CreateMatterFolderAsync(matterId, folder);
 ```
 
@@ -39,7 +39,7 @@ var folderResponse = await documentsService.CreateMatterFolderAsync(matterId, fo
 ```csharp
 var adminService = new AdminService(xakiaClient);
 var dmsProviders = await adminService.GetDmsProvidersAsync();
-var documentsService = new DocumentsService(xakiaClient, dmsProviders.First().DmsProviderId);
+var documentsService = new DocumentsService(xakiaClient, dmsProviders.First(d => d.DmsProviderType == "XakiaDms").DmsProviderId);
 
 var file = new FileInfo("pathOfDocument");
 using (var streamReader = new StreamReader(file.FullName))
@@ -59,7 +59,7 @@ using (var streamReader = new StreamReader(file.FullName))
 ```csharp
 var adminService = new AdminService(xakiaClient);
 var dmsProviders = await adminService.GetDmsProvidersAsync();
-var documentsService = new DocumentsService(xakiaClient, dmsProviders.First().DmsProviderId);
+var documentsService = new DocumentsService(xakiaClient, dmsProviders.First(d => d.DmsProviderType == "XakiaDms").DmsProviderId);
  var matterDocuments = await documentsService.GetMatterDocumentsAsync(matterId);
 
 var file = new FileInfo("pathOfDocument");
@@ -87,7 +87,7 @@ using (var streamReader = new StreamReader(file.FullName))
 var adminService = new AdminService(xakiaClient);
 var dmsProviders = await adminService.GetDmsProvidersAsync();
 
-var documentsService = new DocumentsService(xakiaClient, dmsProviders.First().DmsProviderId);
+var documentsService = new DocumentsService(xakiaClient, dmsProviders.First(d => d.DmsProviderType == "XakiaDms").DmsProviderId);
 var matterDocuments = await documentsService.GetMatterDocumentsAsync(MatterId);
 var document = matterDocuments.Documents.First();
 var documentRequest = new DocumentNameRequest
